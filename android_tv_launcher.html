@@ -24,6 +24,7 @@
     </script>
 
     <style>
+        /* إعدادات الشاشة الأساسية لمنع التمرير وضبط الحجم 100% على شاشات التلفزيون */
         html, body {
             margin: 0;
             padding: 0;
@@ -37,12 +38,13 @@
             -webkit-font-smoothing: antialiased;
         }
 
+        /* خلفية مدينة نيويورك مع التدرج اللوني الذي يبدأ صافياً من الأعلى ويبهت تدريجياً */
         .nyc-backdrop {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
-            height: 78vh;
+            height: 75vh;
             background-image: url('https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=1920&q=85');
             background-size: cover;
             background-position: center 22%;
@@ -72,17 +74,17 @@
         }
 
         .glass-widget {
-            background: rgba(15, 17, 23, 0.58);
+            background: rgba(15, 17, 23, 0.62);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.48);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
         }
 
         .app-card {
             background: #141820;
             border: 2px solid rgba(255, 255, 255, 0.08);
-            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
             transform-origin: center bottom;
             outline: none;
             overflow: hidden;
@@ -92,10 +94,10 @@
 
         .app-card.focused,
         .app-card:hover {
-            transform: translateY(-6px) scale(1.05);
+            transform: translateY(-4px) scale(1.06);
             border-color: var(--app-border);
             box-shadow: 
-                0 10px 22px rgba(0, 0, 0, 0.7),
+                0 8px 18px rgba(0, 0, 0, 0.7),
                 0 0 12px var(--app-glow);
             z-index: 20;
         }
@@ -111,14 +113,14 @@
             height: 3px;
             background: var(--app-border);
             border-radius: 999px;
-            transition: all 0.25s ease;
+            transition: all 0.22s ease;
             box-shadow: 0 0 8px var(--app-glow);
         }
 
         .quick-item {
             background: rgba(255, 255, 255, 0.03);
             border: 1.5px solid rgba(255, 255, 255, 0.07);
-            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
             outline: none;
         }
 
@@ -127,7 +129,7 @@
             transform: scale(1.02);
             background: rgba(230, 194, 128, 0.14);
             border-color: #e6c280;
-            box-shadow: 0 0 18px rgba(230, 194, 128, 0.28);
+            box-shadow: 0 0 14px rgba(230, 194, 128, 0.28);
         }
 
         .no-scrollbar::-webkit-scrollbar {
@@ -143,74 +145,80 @@
         }
     </style>
 </head>
-<body class="relative w-full h-full flex flex-col justify-between bg-[#0a0b0e]">
+<body class="relative w-full h-full flex flex-col justify-between bg-[#0a0b0e] box-border p-[2.5vh] sm:p-[3vh]">
 
     <div class="nyc-backdrop" id="nyc-bg"></div>
     <div class="nyc-fade-overlay"></div>
     <div class="left-vignette"></div>
 
-    <header class="relative z-10 w-full px-8 pt-8 sm:px-12 sm:pt-10 flex justify-between items-start">
+    <!-- الشريط العلوي (بحجم متجاوب تماماً مع ارتفاع الشاشة) -->
+    <header class="relative z-10 w-full flex justify-between items-start px-3 pt-1">
         <div class="hidden sm:block"></div>
 
-        <div class="flex flex-col gap-4 w-full sm:w-[320px] mr-auto sm:mr-0">
-            <div class="glass-widget rounded-3xl p-6 flex flex-col gap-4">
-                <div class="flex flex-col gap-1 border-b border-white/10 pb-4">
-                    <div class="flex items-baseline gap-2 font-sans leading-none">
-                        <span id="live-time" class="text-6xl font-extrabold tracking-tight text-white">--:--</span>
-                        <span id="live-ampm" class="text-xl font-bold text-[#e6c280]">--</span>
+        <!-- العمود الأيسر: قالب الساعة + المداخل السريعة -->
+        <div class="flex flex-col gap-[1.5vh] w-[260px] max-w-[34vw] mr-auto sm:mr-0">
+            <!-- قالب الوقت والتاريخ ومواقيت الصلاة -->
+            <div class="glass-widget rounded-2xl p-[1.8vh] px-[2vh] flex flex-col gap-[1.2vh]">
+                <div class="flex flex-col gap-0.5 border-b border-white/10 pb-[1.2vh]">
+                    <div class="flex items-baseline gap-1.5 font-sans leading-none">
+                        <span id="live-time" class="text-[5.5vh] font-extrabold tracking-tight text-white">--:--</span>
+                        <span id="live-ampm" class="text-[2vh] font-bold text-[#e6c280]">--</span>
                     </div>
-                    <span id="gregorian-date" class="text-base font-bold text-white mt-2">--</span>
-                    <span id="hijri-date" class="text-sm text-gray-300">--</span>
+                    <span id="gregorian-date" class="text-[1.8vh] font-bold text-white mt-1">--</span>
+                    <span id="hijri-date" class="text-[1.5vh] text-gray-300">--</span>
                 </div>
 
-                <div class="flex items-center justify-between gap-2 pt-0.5">
-                    <div class="flex items-center gap-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
                         <div class="text-[#e6c280] flex-shrink-0">
-                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <svg class="w-[2.4vh] h-[2.4vh]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
                             </svg>
                         </div>
-                        <div class="flex flex-col gap-1">
-                            <div class="flex items-center gap-1.5 flex-wrap">
-                                <span class="text-xs text-gray-300">الصلاة القادمة</span>
-                                <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#e6c280]/15 text-[#e6c280] border border-[#e6c280]/25 font-medium">
-                                    مكة المكرمة
+                        <div class="flex flex-col">
+                            <div class="flex items-center gap-1">
+                                <span class="text-[1.3vh] text-gray-300">الصلاة القادمة</span>
+                                <span class="text-[1.1vh] px-1.5 py-0.5 rounded-full bg-[#e6c280]/15 text-[#e6c280] border border-[#e6c280]/25 font-medium">
+                                    مكة
                                 </span>
                             </div>
-                            <span id="next-prayer-name" class="text-xl font-extrabold text-white leading-tight">--</span>
+                            <span id="next-prayer-name" class="text-[2.2vh] font-extrabold text-white leading-tight">--</span>
                         </div>
                     </div>
 
-                    <div class="flex flex-col items-end gap-1.5 flex-shrink-0">
-                        <span id="next-prayer-time" class="text-lg font-sans font-extrabold text-[#e6c280] tracking-tight">--:-- --</span>
-                        <span id="next-prayer-countdown" class="text-[11px] font-medium text-[#e6c280] bg-[#e6c280]/10 px-2.5 py-1 rounded-xl border border-[#e6c280]/20 whitespace-nowrap">
+                    <div class="flex flex-col items-end gap-0.5 flex-shrink-0">
+                        <span id="next-prayer-time" class="text-[1.9vh] font-sans font-extrabold text-[#e6c280] tracking-tight">--:-- --</span>
+                        <span id="next-prayer-countdown" class="text-[1.2vh] font-medium text-[#e6c280] bg-[#e6c280]/10 px-2 py-0.5 rounded-lg border border-[#e6c280]/20 whitespace-nowrap">
                             --
                         </span>
                     </div>
                 </div>
             </div>
 
-            <div class="glass-widget rounded-3xl p-3.5 flex flex-col gap-2">
-                <div class="px-2 pb-1 flex items-center justify-between">
-                    <span class="text-xs font-semibold text-gray-300 tracking-wide">المداخل السريعة</span>
+            <!-- قالب المداخل السريعة -->
+            <div class="glass-widget rounded-2xl p-[1.2vh] flex flex-col gap-[0.8vh]">
+                <div class="px-1.5 flex items-center justify-between">
+                    <span class="text-[1.5vh] font-semibold text-gray-300 tracking-wide">المداخل السريعة</span>
                     <span class="w-1.5 h-1.5 rounded-full bg-[#e6c280]/80"></span>
                 </div>
-                <div id="quick-inputs-container" class="flex flex-col gap-2"></div>
+                <div id="quick-inputs-container" class="flex flex-col gap-[0.7vh]"></div>
             </div>
         </div>
     </header>
 
-    <main class="relative z-10 w-full px-8 pb-9 sm:px-12 sm:pb-11 flex flex-col gap-3">
+    <!-- القسم السفلي: صف التطبيقات كامل وواضح في أسفل الشاشة -->
+    <main class="relative z-10 w-full px-3 pb-1 flex flex-col gap-[1vh]">
         <div class="flex items-center justify-between px-1">
-            <h2 class="text-sm font-semibold text-gray-300 tracking-wide">التطبيقات</h2>
-            <span class="text-[11px] text-gray-400">استخدم أسهم الريموت للتنقل • OK للتشغيل</span>
+            <h2 class="text-[1.8vh] font-semibold text-gray-300 tracking-wide">التطبيقات</h2>
+            <span class="text-[1.4vh] text-gray-400">أسهم الريموت للتنقل • OK للتشغيل</span>
         </div>
-        <div id="apps-container" class="flex items-center gap-5 sm:gap-6 overflow-x-auto no-scrollbar py-8 px-6 -mx-6"></div>
+        <div id="apps-container" class="flex items-center gap-[1.8vw] overflow-x-auto no-scrollbar py-[2vh] px-3 -mx-3"></div>
     </main>
 
-    <div id="launch-toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 glass-widget px-6 py-3 rounded-2xl border border-[#e6c280]/35 flex items-center gap-3 translate-y-24 opacity-0 pointer-events-none">
-        <span class="w-2.5 h-2.5 rounded-full bg-[#e6c280] animate-pulse"></span>
-        <span id="toast-message" class="text-sm font-semibold text-white">جاري الفتح...</span>
+    <!-- إشعار التشغيل (Toast) -->
+    <div id="launch-toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 glass-widget px-5 py-2.5 rounded-xl border border-[#e6c280]/35 flex items-center gap-2.5 translate-y-24 opacity-0 pointer-events-none">
+        <span class="w-2 h-2 rounded-full bg-[#e6c280] animate-pulse"></span>
+        <span id="toast-message" class="text-[1.8vh] font-semibold text-white">جاري الفتح...</span>
     </div>
 
     <script>
@@ -220,14 +228,14 @@
                 name: 'PlayStation 5',
                 subtitle: 'HDMI 1',
                 type: 'hdmi',
-                icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>`
+                icon: `<svg class="w-[2.2vh] h-[2.2vh]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>`
             },
             {
                 id: 'hdmi2',
                 name: 'Xbox Series X',
                 subtitle: 'HDMI 2',
                 type: 'hdmi',
-                icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5c2 2 5 5 7 7M15.5 8.5c-2 2-5 5-7 7"/></svg>`
+                icon: `<svg class="w-[2.2vh] h-[2.2vh]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5c2 2 5 5 7 7M15.5 8.5c-2 2-5 5-7 7"/></svg>`
             }
         ];
 
@@ -236,7 +244,7 @@
             name: 'متصفح الشاشة',
             subtitle: 'TV Browser',
             type: 'browser',
-            icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 000 18M12 3a13.5 13.5 0 010 18"/></svg>`
+            icon: `<svg class="w-[2.2vh] h-[2.2vh]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 000 18M12 3a13.5 13.5 0 010 18"/></svg>`
         };
 
         function getQuickPanelItems() {
@@ -252,11 +260,11 @@
                 borderColor: '#ff3333',
                 glowColor: 'rgba(255, 0, 0, 0.35)',
                 bannerContent: `
-                    <div class="flex items-center justify-center gap-2.5 text-white">
-                        <svg class="w-10 h-10 drop-shadow-md" viewBox="0 0 24 24" fill="currentColor">
+                    <div class="flex items-center justify-center gap-2 text-white">
+                        <svg class="w-[4.5vh] h-[4.5vh] drop-shadow-md" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
                         </svg>
-                        <span class="font-sans font-extrabold text-2xl tracking-tight drop-shadow">YouTube</span>
+                        <span class="font-sans font-extrabold text-[2.6vh] tracking-tight drop-shadow">YouTube</span>
                     </div>
                 `
             },
@@ -269,7 +277,7 @@
                 glowColor: 'rgba(184, 29, 36, 0.42)',
                 bannerContent: `
                     <div class="flex flex-col items-center justify-center">
-                        <span class="font-sans font-black text-3xl tracking-widest drop-shadow-[0_2px_12px_rgba(229,9,20,0.45)]" style="color:#E50914">NETFLIX</span>
+                        <span class="font-sans font-black text-[3.4vh] tracking-widest drop-shadow-[0_2px_12px_rgba(229,9,20,0.45)]" style="color:#E50914">NETFLIX</span>
                     </div>
                 `
             },
@@ -281,13 +289,13 @@
                 borderColor: '#00d188',
                 glowColor: 'rgba(0, 209, 136, 0.36)',
                 bannerContent: `
-                    <div class="flex items-center justify-center gap-2">
-                        <div class="w-8 h-8 rounded-full bg-[#00D188] flex items-center justify-center text-[#071411] shadow-[0_0_16px_rgba(0,209,136,0.5)]">
-                            <svg class="w-5 h-5 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor">
+                    <div class="flex items-center justify-center gap-1.5">
+                        <div class="w-[4vh] h-[4vh] rounded-full bg-[#00D188] flex items-center justify-center text-[#071411] shadow-[0_0_12px_rgba(0,209,136,0.5)]">
+                            <svg class="w-[2.4vh] h-[2.4vh] translate-x-0.5" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M8 5v14l11-7z"/>
                             </svg>
                         </div>
-                        <span class="font-arabic font-extrabold text-2xl text-white tracking-wide">شاهد</span>
+                        <span class="font-arabic font-extrabold text-[3vh] text-white tracking-wide">شاهد</span>
                     </div>
                 `
             },
@@ -300,7 +308,7 @@
                 glowColor: 'rgba(26, 102, 179, 0.42)',
                 bannerContent: `
                     <div class="flex items-center justify-center text-white">
-                        <span class="font-sans font-bold text-3xl tracking-tight drop-shadow-[0_2px_10px_rgba(96,165,250,0.6)]">Disney<span class="text-cyan-300 font-black">+</span></span>
+                        <span class="font-sans font-bold text-[3.4vh] tracking-tight drop-shadow-[0_2px_10px_rgba(96,165,250,0.6)]">Disney<span class="text-cyan-300 font-black">+</span></span>
                     </div>
                 `
             },
@@ -313,8 +321,8 @@
                 glowColor: 'rgba(0, 168, 225, 0.38)',
                 bannerContent: `
                     <div class="flex flex-col items-center justify-center text-white leading-none">
-                        <span class="font-sans font-bold text-xl tracking-tight drop-shadow">prime video</span>
-                        <svg class="w-20 h-4 mt-0.5" viewBox="0 0 100 20" fill="none">
+                        <span class="font-sans font-bold text-[2.2vh] tracking-tight drop-shadow">prime video</span>
+                        <svg class="w-[9vh] h-[2vh] mt-0.5" viewBox="0 0 100 20" fill="none">
                             <path d="M12 4 C32 16, 68 16, 86 5" stroke="white" stroke-width="3.2" stroke-linecap="round"/>
                             <path d="M80 2 L89 4.5 L84 12" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
@@ -329,11 +337,11 @@
                 borderColor: '#22c55e',
                 glowColor: 'rgba(29, 185, 84, 0.36)',
                 bannerContent: `
-                    <div class="flex items-center justify-center gap-2 text-white">
-                        <svg class="w-9 h-9 drop-shadow" viewBox="0 0 24 24" fill="currentColor">
+                    <div class="flex items-center justify-center gap-1.5 text-white">
+                        <svg class="w-[4.2vh] h-[4.2vh] drop-shadow" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
                         </svg>
-                        <span class="font-sans font-extrabold text-xl tracking-tight drop-shadow">Spotify</span>
+                        <span class="font-sans font-extrabold text-[2.4vh] tracking-tight drop-shadow">Spotify</span>
                     </div>
                 `
             },
@@ -345,12 +353,12 @@
                 borderColor: '#e6c280',
                 glowColor: 'rgba(230, 194, 128, 0.32)',
                 bannerContent: `
-                    <div class="flex items-center justify-center gap-2.5 text-[#e6c280]">
-                        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <div class="flex items-center justify-center gap-2 text-[#e6c280]">
+                        <svg class="w-[3.8vh] h-[3.8vh]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="3"/>
                             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
                         </svg>
-                        <span class="font-arabic font-bold text-xl text-white">الإعدادات</span>
+                        <span class="font-arabic font-bold text-[2.4vh] text-white">الإعدادات</span>
                     </div>
                 `
             }
@@ -383,19 +391,19 @@
 
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = 'quick-item w-full rounded-2xl px-4 py-2.5 flex items-center justify-between cursor-pointer' +
+                btn.className = 'quick-item w-full rounded-xl px-[1.4vh] py-[1vh] flex items-center justify-between cursor-pointer' +
                     (activeZone === 'quick' && index === quickFocusedIndex ? ' focused' : '');
                 btn.innerHTML = `
-                    <div class="flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-xl bg-[#e6c280]/10 border border-[#e6c280]/25 flex items-center justify-center text-[#e6c280]">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-[4.2vh] h-[4.2vh] rounded-lg bg-[#e6c280]/10 border border-[#e6c280]/25 flex items-center justify-center text-[#e6c280]">
                             ${item.icon}
                         </div>
                         <div class="flex flex-col items-start leading-tight">
-                            <span class="text-sm font-bold text-white">${item.name}</span>
-                            <span class="text-[11px] text-gray-400 font-sans">${item.subtitle}</span>
+                            <span class="text-[1.7vh] font-bold text-white">${item.name}</span>
+                            <span class="text-[1.2vh] text-gray-400 font-sans">${item.subtitle}</span>
                         </div>
                     </div>
-                    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <svg class="w-[1.8vh] h-[1.8vh] text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
                     </svg>
                 `;
@@ -420,17 +428,17 @@
             APPS.forEach((app, index) => {
                 const card = document.createElement('button');
                 card.type = 'button';
-                card.className = `app-card flex-shrink-0 w-[196px] sm:w-[224px] h-[110px] sm:h-[126px] rounded-2xl flex items-center justify-center relative cursor-pointer ${activeZone === 'apps' && index === focusedIndex ? 'focused' : ''}`;
+                card.className = `app-card flex-shrink-0 w-[13.5vw] min-w-[140px] h-[15vh] rounded-2xl flex items-center justify-center relative cursor-pointer ${activeZone === 'apps' && index === focusedIndex ? 'focused' : ''}`;
                 card.style.background = app.bg;
                 card.style.setProperty('--app-border', app.borderColor || '#e6c280');
                 card.style.setProperty('--app-glow', app.glowColor || 'rgba(230, 194, 128, 0.45)');
                 card.setAttribute('data-index', index);
                 card.innerHTML = `
                     <div class="absolute inset-0 bg-gradient-to-tr from-black/25 via-transparent to-white/10 pointer-events-none"></div>
-                    <div class="relative z-10 w-full h-full flex items-center justify-center px-3">
+                    <div class="relative z-10 w-full h-full flex items-center justify-center px-2">
                         ${app.bannerContent}
                     </div>
-                    <div class="focus-indicator absolute bottom-2 z-20"></div>
+                    <div class="focus-indicator absolute bottom-1.5 z-20"></div>
                 `;
 
                 card.addEventListener('click', () => {
@@ -454,17 +462,9 @@
             focusedIndex = newIndex;
             updateFocusClasses();
 
-            const container = document.getElementById('apps-container');
             const cards = document.querySelectorAll('.app-card');
-            if (container && cards[focusedIndex]) {
-                const card = cards[focusedIndex];
-                const cardLeft = card.offsetLeft;
-                const cardWidth = card.offsetWidth;
-                const containerWidth = container.clientWidth;
-                container.scrollTo({
-                    left: cardLeft - (containerWidth / 2) + (cardWidth / 2),
-                    behavior: 'smooth'
-                });
+            if (cards[focusedIndex]) {
+                cards[focusedIndex].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
             }
         }
 
