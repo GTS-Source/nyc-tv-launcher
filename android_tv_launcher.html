@@ -2,11 +2,13 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>واجهة Android TV المخصصة - نيويورك</title>
+    <!-- خط Tajawal للعربية و Inter للأرقام والإنجليزية -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -25,8 +27,8 @@
         html, body {
             margin: 0;
             padding: 0;
-            width: 100%;
-            height: 100%;
+            width: 100vw;
+            height: 100vh;
             overflow: hidden;
             background-color: #0a0b0e;
             color: #f3f4f6;
@@ -85,13 +87,16 @@
             outline: none;
             overflow: hidden;
             --app-border: #e6c280;
+            --app-glow: rgba(230, 194, 128, 0.35);
         }
 
         .app-card.focused,
         .app-card:hover {
             transform: translateY(-6px) scale(1.05);
             border-color: var(--app-border);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.55);
+            box-shadow: 
+                0 10px 22px rgba(0, 0, 0, 0.7),
+                0 0 12px var(--app-glow);
             z-index: 20;
         }
 
@@ -107,6 +112,7 @@
             background: var(--app-border);
             border-radius: 999px;
             transition: all 0.25s ease;
+            box-shadow: 0 0 8px var(--app-glow);
         }
 
         .quick-item {
@@ -244,6 +250,7 @@
                 subtitle: 'فيديو',
                 bg: 'linear-gradient(135deg, #ff0000 0%, #cc0000 100%)',
                 borderColor: '#ff3333',
+                glowColor: 'rgba(255, 0, 0, 0.35)',
                 bannerContent: `
                     <div class="flex items-center justify-center gap-2.5 text-white">
                         <svg class="w-10 h-10 drop-shadow-md" viewBox="0 0 24 24" fill="currentColor">
@@ -259,9 +266,10 @@
                 subtitle: 'أفلام ومسلسلات',
                 bg: 'linear-gradient(145deg, #141414 0%, #050505 100%)',
                 borderColor: '#c92a2a',
+                glowColor: 'rgba(184, 29, 36, 0.42)',
                 bannerContent: `
                     <div class="flex flex-col items-center justify-center">
-                        <span class="font-sans font-black text-3xl tracking-widest" style="color:#E50914">NETFLIX</span>
+                        <span class="font-sans font-black text-3xl tracking-widest drop-shadow-[0_2px_12px_rgba(229,9,20,0.45)]" style="color:#E50914">NETFLIX</span>
                     </div>
                 `
             },
@@ -271,9 +279,10 @@
                 subtitle: 'شاهد',
                 bg: 'linear-gradient(135deg, #0b1f1c 0%, #0a1412 55%, #00d18833 100%)',
                 borderColor: '#00d188',
+                glowColor: 'rgba(0, 209, 136, 0.36)',
                 bannerContent: `
                     <div class="flex items-center justify-center gap-2">
-                        <div class="w-8 h-8 rounded-full bg-[#00D188] flex items-center justify-center text-[#071411]">
+                        <div class="w-8 h-8 rounded-full bg-[#00D188] flex items-center justify-center text-[#071411] shadow-[0_0_16px_rgba(0,209,136,0.5)]">
                             <svg class="w-5 h-5 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M8 5v14l11-7z"/>
                             </svg>
@@ -288,9 +297,10 @@
                 subtitle: 'عائلي وأفلام',
                 bg: 'linear-gradient(135deg, #06183b 0%, #0e3a7a 60%, #1a66b3 100%)',
                 borderColor: '#3b82f6',
+                glowColor: 'rgba(26, 102, 179, 0.42)',
                 bannerContent: `
                     <div class="flex items-center justify-center text-white">
-                        <span class="font-sans font-bold text-3xl tracking-tight">Disney<span class="text-cyan-300 font-black">+</span></span>
+                        <span class="font-sans font-bold text-3xl tracking-tight drop-shadow-[0_2px_10px_rgba(96,165,250,0.6)]">Disney<span class="text-cyan-300 font-black">+</span></span>
                     </div>
                 `
             },
@@ -300,9 +310,10 @@
                 subtitle: 'بث مباشر',
                 bg: 'linear-gradient(135deg, #0072a3 0%, #00a8e1 100%)',
                 borderColor: '#38bdf8',
+                glowColor: 'rgba(0, 168, 225, 0.38)',
                 bannerContent: `
                     <div class="flex flex-col items-center justify-center text-white leading-none">
-                        <span class="font-sans font-bold text-xl tracking-tight">prime video</span>
+                        <span class="font-sans font-bold text-xl tracking-tight drop-shadow">prime video</span>
                         <svg class="w-20 h-4 mt-0.5" viewBox="0 0 100 20" fill="none">
                             <path d="M12 4 C32 16, 68 16, 86 5" stroke="white" stroke-width="3.2" stroke-linecap="round"/>
                             <path d="M80 2 L89 4.5 L84 12" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
@@ -316,12 +327,13 @@
                 subtitle: 'موسيقى',
                 bg: 'linear-gradient(135deg, #1db954 0%, #12803a 100%)',
                 borderColor: '#22c55e',
+                glowColor: 'rgba(29, 185, 84, 0.36)',
                 bannerContent: `
                     <div class="flex items-center justify-center gap-2 text-white">
-                        <svg class="w-9 h-9" viewBox="0 0 24 24" fill="currentColor">
+                        <svg class="w-9 h-9 drop-shadow" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
                         </svg>
-                        <span class="font-sans font-extrabold text-xl tracking-tight">Spotify</span>
+                        <span class="font-sans font-extrabold text-xl tracking-tight drop-shadow">Spotify</span>
                     </div>
                 `
             },
@@ -331,6 +343,7 @@
                 subtitle: 'الإعدادات',
                 bg: 'linear-gradient(135deg, #2b303a 0%, #161920 100%)',
                 borderColor: '#e6c280',
+                glowColor: 'rgba(230, 194, 128, 0.32)',
                 bannerContent: `
                     <div class="flex items-center justify-center gap-2.5 text-[#e6c280]">
                         <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -410,6 +423,7 @@
                 card.className = `app-card flex-shrink-0 w-[196px] sm:w-[224px] h-[110px] sm:h-[126px] rounded-2xl flex items-center justify-center relative cursor-pointer ${activeZone === 'apps' && index === focusedIndex ? 'focused' : ''}`;
                 card.style.background = app.bg;
                 card.style.setProperty('--app-border', app.borderColor || '#e6c280');
+                card.style.setProperty('--app-glow', app.glowColor || 'rgba(230, 194, 128, 0.45)');
                 card.setAttribute('data-index', index);
                 card.innerHTML = `
                     <div class="absolute inset-0 bg-gradient-to-tr from-black/25 via-transparent to-white/10 pointer-events-none"></div>
@@ -440,9 +454,17 @@
             focusedIndex = newIndex;
             updateFocusClasses();
 
+            const container = document.getElementById('apps-container');
             const cards = document.querySelectorAll('.app-card');
-            if (cards[focusedIndex]) {
-                cards[focusedIndex].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            if (container && cards[focusedIndex]) {
+                const card = cards[focusedIndex];
+                const cardLeft = card.offsetLeft;
+                const cardWidth = card.offsetWidth;
+                const containerWidth = container.clientWidth;
+                container.scrollTo({
+                    left: cardLeft - (containerWidth / 2) + (cardWidth / 2),
+                    behavior: 'smooth'
+                });
             }
         }
 
@@ -500,6 +522,7 @@
 
         function updateClockAndPrayers() {
             const now = new Date();
+
             let hours = now.getHours();
             const minutes = String(now.getMinutes()).padStart(2, '0');
             const isPM = hours >= 12;
@@ -559,36 +582,37 @@
 
         document.addEventListener('keydown', (e) => {
             const quickItems = getQuickPanelItems();
+            const key = e.key;
 
             if (activeZone === 'apps') {
-                if (e.key === 'ArrowLeft') {
+                if (key === 'ArrowLeft' || key === 'Left') {
                     e.preventDefault();
                     setFocus(focusedIndex + 1);
-                } else if (e.key === 'ArrowRight') {
+                } else if (key === 'ArrowRight' || key === 'Right') {
                     e.preventDefault();
                     setFocus(focusedIndex - 1);
-                } else if (e.key === 'ArrowUp') {
+                } else if (key === 'ArrowUp' || key === 'Up') {
                     e.preventDefault();
                     setQuickFocus(quickItems.length - 1);
-                } else if (e.key === 'Enter' || e.key === ' ') {
+                } else if (key === 'Enter' || key === ' ') {
                     e.preventDefault();
                     launchApp(APPS[focusedIndex]);
                 }
             } else if (activeZone === 'quick') {
-                if (e.key === 'ArrowUp') {
+                if (key === 'ArrowUp' || key === 'Up') {
                     e.preventDefault();
                     if (quickFocusedIndex > 0) setQuickFocus(quickFocusedIndex - 1);
-                } else if (e.key === 'ArrowDown') {
+                } else if (key === 'ArrowDown' || key === 'Down') {
                     e.preventDefault();
                     if (quickFocusedIndex < quickItems.length - 1) {
                         setQuickFocus(quickFocusedIndex + 1);
                     } else {
                         setFocus(focusedIndex);
                     }
-                } else if (e.key === 'ArrowRight') {
+                } else if (key === 'ArrowRight' || key === 'Right') {
                     e.preventDefault();
                     setFocus(focusedIndex);
-                } else if (e.key === 'Enter' || e.key === ' ') {
+                } else if (key === 'Enter' || key === ' ') {
                     e.preventDefault();
                     launchApp(quickItems[quickFocusedIndex]);
                 }
