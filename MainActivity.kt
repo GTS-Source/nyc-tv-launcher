@@ -36,14 +36,23 @@ class MainActivity : Activity() {
         webView = WebView(this)
         setContentView(webView)
 
-        // إعدادات الـ WebView لعرض الواجهة بأعلى سرعة ودقة
+        // إعدادات الـ WebView لعرض الواجهة بأعلى سرعة ودقة ومنع التكبير (Zoom)
         webView.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
             allowFileAccess = true
             mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
             mediaPlaybackRequiresUserGesture = false
+            useWideViewPort = true
+            loadWithOverviewMode = true
+            setSupportZoom(false)
+            builtInZoomControls = false
+            displayZoomControls = false
+            textZoom = 100
         }
+        webView.setInitialScale(0)
+        webView.isVerticalScrollBarEnabled = false
+        webView.isHorizontalScrollBarEnabled = false
 
         webView.webViewClient = WebViewClient()
         webView.webChromeClient = WebChromeClient()
@@ -100,22 +109,35 @@ class MainActivity : Activity() {
         fun switchHdmi(hdmiId: String) {
             runOnUiThread {
                 try {
-                    // البحث عن مدخلات الـ HDMI في التلفزيون
                     val tvInputManager = getSystemService(TV_INPUT_SERVICE) as TvInputManager
-                    val hdmiInputs = tvInputManager.tvInputList.filter {
-                        it.id.contains("HDMI", ignoreCase = true) ||
-                        it.loadLabel(this@MainActivity).toString().contains("HDMI", ignoreCase = true)
+                    val hdmiNumber = when (hdmiId) {
+                        "hdmi1" -> "1"
+                        "hdmi2" -> "2"
+                        "hdmi3" -> "3"
+                        else -> "1"
                     }
 
-                    val targetIndex = when (hdmiId) {
-                        "hdmi1" -> 0
-                        "hdmi2" -> 1
-                        "hdmi3" -> 2
-                        else -> 0
+                    // البحث الدقيق عن رقم المدخل (1 أو 2 أو 3) لتجنب لخبطة ترتيب التلفزيون
+                    val allInputs = tvInputManager.tvInputList
+                    val exactMatch = allInputs.firstOrNull { input ->
+                        val label = input.loadLabel(this@MainActivity).toString()
+                        val id = input.id
+                        (label.contains("HDMI", ignoreCase = true) && label.contains(hdmiNumber)) ||
+                        (id.contains("HDMI", ignoreCase = true) && id.contains(hdmiNumber))
                     }
 
-                    if (targetIndex < hdmiInputs.size) {
-                        val inputUri = TvContract.buildChannelUriForPassthroughInput(hdmiInputs[targetIndex].id)
+                    val targetInput = exactMatch ?: run {
+                        val hdmiInputs = allInputs.filter {
+                            it.id.contains("HDMI", ignoreCase = true) ||
+                            it.loadLabel(this@MainActivity).toString().contains("HDMI", ignoreCase = true)
+                        }.sortedBy { it.loadLabel(this@MainActivity).toString() }
+
+                        val targetIndex = hdmiNumber.toInt() - 1
+                        if (targetIndex in hdmiInputs.indices) hdmiInputs[targetIndex] else null
+                    }
+
+                    if (targetInput != null) {
+                        val inputUri = TvContract.buildChannelUriForPassthroughInput(targetInput.id)
                         val intent = Intent(Intent.ACTION_VIEW, inputUri)
                         startActivity(intent)
                     } else {
