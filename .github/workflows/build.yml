@@ -19,9 +19,6 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -33,8 +30,8 @@ jobs:
           mkdir -p app/src/main/assets
 
           cp AndroidManifest.xml app/src/main/AndroidManifest.xml
-          # إزالة خاصية package من AndroidManifest.xml لأن AGP 8+ يرفضها
-          sed -i '/package="com.custom.nyctvlauncher"/d' app/src/main/AndroidManifest.xml
+          # استبدال خاصية package بدون حذف علامة >
+          sed -i 's/package="com.custom.nyctvlauncher"//g' app/src/main/AndroidManifest.xml
 
           cp MainActivity.kt app/src/main/java/com/custom/nyctvlauncher/MainActivity.kt
           cp android_tv_launcher.html app/src/main/assets/android_tv_launcher.html
